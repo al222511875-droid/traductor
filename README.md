@@ -4,7 +4,7 @@ Aplicación web para aprender vocabulario en inglés y francés desde cero. Trad
 
 ## Cómo usarla
 
-Abre `public/index.html` en el navegador (por ejemplo, con la extensión Live Server de VS Code).
+Abre `docs/index.html` en el navegador (por ejemplo, con la extensión Live Server de VS Code).
 
 ## Qué incluye
 
