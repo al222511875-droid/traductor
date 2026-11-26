@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- Le avisa al navegador que esto es una página web moderna (HTML5) -->
+<html lang="es">
+  <head>
+    <!-- Permite que se vean bien las tildes y la ñ -->
+    <meta charset="UTF-8" />
+    <!-- Hace que la página se adapte al tamaño de pantallas pequeñas, como celulares -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Texto que aparece en la pestaña del navegador -->
+    <title>CuervoLingüe</title>
+    <!-- Icono pequeño de la pestaña (usa el logo) -->
+    <link rel="icon" href="img/logo.jpeg" />
+    <!-- Conecta el archivo de diseño -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Tarjeta blanca central que contiene toda la aplicación -->
+    <main class="tarjeta">
+      <!-- Encabezado: logo y nombre de la app -->
+      <header class="encabezado">
+        <!-- El texto "alt" describe la imagen para lectores de pantalla o si no carga -->
+        <img
+          src="img/logo.jpeg"
+          alt="Mascota de CuervoLingüe: un cuervo con birrete que sostiene un teléfono"
+          class="logo"
+        />
+        <h1>CuervoLingüe</h1>
+      </header>
+
+      <!-- Cuadro donde el usuario escribe (máximo 200 caracteres) -->
+      <div class="campo">
+        <label for="texto-entrada">Escribe una palabra o frase:</label>
+        <textarea id="texto-entrada" rows="3" maxlength="200"></textarea>
+      </div>
+
+      <!-- Selección de idiomas. El "value" es el código corto que usa el programa -->
+      <div class="fila">
+        <div class="campo">
+          <label for="idioma-origen">De:</label>
+          <select id="idioma-origen">
+            <option value="es">Español</option>
+            <option value="en">Inglés</option>
+            <option value="fr">Francés</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="idioma-destino">A:</label>
+          <select id="idioma-destino">
+            <option value="en">Inglés</option>
+            <option value="es">Español</option>
+            <option value="fr">Francés</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Controles de voz: la lista de voces la llena script.js -->
+      <div class="fila">
+        <div class="campo">
+          <label for="voz">Voz:</label>
+          <select id="voz"></select>
+        </div>
+
+        <!-- Barra de velocidad: de 0.5 (lenta) a 1.5 (rápida) -->
+        <div class="campo">
+          <label for="velocidad">Velocidad: <span id="valor-velocidad">0.8</span>x</label>
+          <input type="range" id="velocidad" min="0.5" max="1.5" step="0.1" value="0.8" />
+        </div>
+      </div>
+
+      <button id="boton-traducir" class="boton-principal">Traducir y escuchar</button>
+
+      <!-- Aquí aparece la traducción (script.js la escribe) -->
+      <p id="resultado"></p>
+      <!-- Aquí aparece el dibujo de la palabra (si está en el vocabulario) -->
+      <div id="visual"></div>
+
+      <button id="boton-escuchar" class="boton-secundario">Escuchar de nuevo</button>
+    </main>
+
+    <!-- IMPORTANTE: el orden importa. Primero la lista de palabras... -->
+    <script src="data/vocabulario.js"></script>
+    <!-- ...y después la lógica, que necesita esa lista -->
+    <script src="script.js"></script>
+  </body>
+</html>

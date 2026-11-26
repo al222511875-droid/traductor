@@ -1,0 +1,198 @@
+/* ========== COLORES ==========
+   Todos los colores están aquí, con nombre. Para cambiar el
+   aspecto de toda la página, modifica solo estas líneas. */
+:root {
+  --naranja: #ffa45b;
+  --naranja-hover: #f28a3a;
+  --crema: #fff6ec;
+  --durazno: #ffe3cc;
+  --azul-profundo: #1f3a4d;
+  --turquesa: #2a9d8f;
+  --turquesa-hover: #218377;
+  --borde: #f0d3b8;
+  --blanco: #ffffff;
+}
+
+/* Evita que los campos se salgan de su caja al agregar relleno */
+* {
+  box-sizing: border-box;
+}
+
+/* ========== PÁGINA Y TARJETA ========== */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--crema);
+  color: var(--azul-profundo);
+  margin: 0;
+  padding: 12px;
+  min-height: 100vh;
+  /* Centra la tarjeta horizontalmente */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.tarjeta {
+  background-color: var(--blanco);
+  width: 100%;
+  max-width: 480px; /* Ancho máximo para que no se estire en pantallas grandes */
+  padding: 18px 22px;
+  border-radius: 16px;
+  border-top: 5px solid var(--naranja);
+  box-shadow: 0 6px 18px rgba(242, 138, 58, 0.18);
+}
+
+/* ========== ENCABEZADO ========== */
+.encabezado {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 4px;
+  max-width: 100%;
+  max-height: 100px; /* Cambia este número para agrandar o reducir el logo */
+  /* Funde el fondo claro de la imagen con el blanco de la tarjeta */
+  mix-blend-mode: multiply;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  text-align: center;
+  color: var(--azul-profundo);
+}
+
+/* ========== CAMPOS Y FILAS ========== */
+/* Una fila acomoda dos campos lado a lado; en pantallas pequeñas pasan uno debajo del otro */
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 140px;
+  margin-bottom: 10px;
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: var(--azul-profundo);
+}
+
+textarea,
+select {
+  padding: 7px 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--azul-profundo);
+  background-color: var(--crema);
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+}
+
+textarea {
+  height: 62px;
+  resize: vertical;
+}
+
+/* Cuando haces clic en un campo, su borde se vuelve naranja */
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--naranja);
+  box-shadow: 0 0 0 3px rgba(255, 164, 91, 0.3);
+}
+
+input[type="range"] {
+  accent-color: var(--naranja-hover);
+  margin-top: 6px;
+}
+
+/* ========== BOTONES ========== */
+button {
+  width: 100%;
+  padding: 9px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  font-family: inherit;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+/* El botón se "hunde" un poco al presionarlo */
+button:active {
+  transform: scale(0.98);
+}
+
+/* Contorno visible al navegar con el teclado (accesibilidad) */
+button:focus-visible {
+  outline: 3px solid var(--azul-profundo);
+  outline-offset: 2px;
+}
+
+.boton-principal {
+  background-color: var(--naranja);
+  color: var(--azul-profundo);
+}
+
+.boton-principal:hover {
+  background-color: var(--naranja-hover);
+}
+
+.boton-secundario {
+  background-color: var(--turquesa);
+  color: var(--blanco);
+  margin-top: 10px;
+}
+
+.boton-secundario:hover {
+  background-color: var(--turquesa-hover);
+}
+
+/* ========== RESULTADO Y DIBUJO ========== */
+#resultado {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  color: var(--azul-profundo);
+  background-color: var(--durazno);
+  border-radius: 12px;
+}
+
+/* Oculta la caja del resultado mientras está vacía */
+#resultado:empty {
+  display: none;
+}
+
+#visual {
+  text-align: center;
+  margin: 8px 0 0;
+}
+
+#visual:empty {
+  margin: 0;
+}
+
+.visual-emoji {
+  font-size: 3.4rem;
+  line-height: 1.1;
+}
+
+/* Estilo para fotos reales, cuando se agreguen al vocabulario */
+.visual-imagen {
+  max-width: 100%;
+  max-height: 150px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(31, 58, 77, 0.15);
+}
